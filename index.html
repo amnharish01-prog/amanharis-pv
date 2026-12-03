@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Aman Haris, Pharm.D | Pharmacovigilance & Drug Safety Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+                        teal: { 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Tab transitions */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Full-page A4 Print / PDF Export Mode */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm 14mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 9.5pt !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .tab-panel {
+                display: block !important;
+                margin-bottom: 1.5rem !important;
+                page-break-inside: avoid;
+            }
+            .print-break {
+                page-break-before: always;
+                break-before: page;
+            }
+            .avoid-break {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .card-clean {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-600 selection:text-white">
+
+    <!-- TOP CORPORATE HEADER -->
+    <header class="bg-navy-900 text-white border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                
+                <!-- Left: Avatar + Name + Target Roles -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                    <!-- Headshot Avatar with Graceful Fallback -->
+                    <div class="relative w-24 h-28 sm:w-28 sm:h-32 rounded-2xl overflow-hidden border-2 border-teal-500/60 bg-navy-800 shrink-0 shadow-lg flex items-center justify-center">
+                        <img 
+                            src="photo_2026-11-05_10-29-08.jpg" 
+                            alt="Dr. Aman Haris, Pharm.D" 
+                            class="w-full h-full object-cover object-top"
+                            onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden');"
+                        >
+                        <div id="avatar-fallback" class="hidden flex flex-col items-center justify-center text-center p-2">
+                            <span class="text-2xl font-extrabold text-teal-400 tracking-tight">AH</span>
+                            <span class="text-[10px] text-slate-400 mt-0.5">Pharm.D</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center space-x-2 bg-teal-500/15 border border-teal-500/30 px-3 py-1 rounded-full text-xs font-semibold text-teal-300">
+                            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                            <span>Available for Immediate Joining</span>
+                        </div>
+                        
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                            Dr. Aman Haris <span class="text-teal-400 font-normal text-xl sm:text-2xl">, Pharm.D</span>
+                        </h1>
+                        
+                        <p class="text-sm sm:text-base font-medium text-slate-200">
+                            Entry-Level Pharmacovigilance Associate &amp; Drug Safety Associate
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-300">
+                            <span class="bg-navy-800 px-2.5 py-1 rounded-md border border-slate-700">
+                                <i class="fa-solid fa-location-dot text-teal-400 mr-1.5"></i>Bengaluru • Pune • Hyderabad • Kochi • Remote / Hybrid
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Links (Email & LinkedIn Only) + Export PDF -->
+                <div class="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-2.5 no-print">
+                    <button onclick="window.print()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>Print / Save A4 PDF</span>
+                    </button>
+                    
+                    <div class="flex flex-wrap gap-2">
+                        <a href="mailto:amanharis001@gmail.com" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-navy-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center space-x-2">
+                            <i class="fa-solid fa-envelope text-teal-400"></i>
+                            <span>amanharis001@gmail.com</span>
+                        </a>
+                        <a href="https://linkedin.com/in/amanharis" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-navy-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center space-x-2">
+                            <i class="fa-brands fa-linkedin text-teal-400"></i>
+                            <span>linkedin.com/in/amanharis</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNCLUTTERED TABBED NAVIGATION BAR -->
+        <nav class="bg-navy-950/80 border-t border-slate-800 sticky top-0 z-30 no-print">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between overflow-x-auto no-scrollbar">
+                    <div class="flex space-x-1 sm:space-x-2 py-2" role="tablist">
+                        <button onclick="switchTab('tab-profile')" id="btn-tab-profile" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-600 text-white whitespace-nowrap transition cursor-pointer">
+                            1. Profile &amp; Education
+                        </button>
+                        <button onclick="switchTab('tab-pv')" id="btn-tab-pv" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-navy-800 whitespace-nowrap transition cursor-pointer">
+                            2. Hospital PV &amp; Quality
+                        </button>
+                        <button onclick="switchTab('tab-research')" id="btn-tab-research" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-navy-800 whitespace-nowrap transition cursor-pointer">
+                            3. Research &amp; ACPE 2024
+                        </button>
+                        <button onclick="switchTab('tab-samples')" id="btn-tab-samples" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-navy-800 whitespace-nowrap transition cursor-pointer">
+                            4. Work Samples &amp; HAMSA
+                        </button>
+                        <button onclick="switchTab('tab-skills')" id="btn-tab-skills" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-navy-800 whitespace-nowrap transition cursor-pointer">
+                            5. Skills Matrix
+                        </button>
+                    </div>
+                    <button onclick="expandAllTabs()" id="btn-expand-all" class="hidden md:inline-flex items-center space-x-1.5 text-[11px] font-medium text-teal-400 hover:text-teal-300 px-3 py-1.5 rounded-lg border border-teal-500/30 whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>View Full Document</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- =================================================================
+             TAB 1: PROFILE & EDUCATION
+        ================================================================== -->
+        <section id="tab-profile" class="tab-panel active space-y-6">
+            <!-- Executive Summary Card -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm card-clean space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Executive Career Summary</span>
+                        <h2 class="text-xl font-bold text-navy-900">Professional Profile</h2>
+                    </div>
+                    <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
+                        PV &amp; Drug Safety Ready
+                    </span>
+                </div>
+
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Pharm.D graduate and Registered Pharmacist (KSPC) targeting entry-level <strong>Pharmacovigilance Associate</strong> and <strong>Drug Safety Associate</strong> opportunities across Bengaluru, Pune, Hyderabad, Kochi, or Remote/Hybrid teams. Brings hands-on hospital drug-safety experience in ward-based Adverse Drug Reaction (ADR) identification, preliminary clinical review (temporal relationship, concomitant etiologies, dechallenge tracking), VigiFlow case intake, and Microsoft Excel dataset cleaning and PivotTable reporting.
+                </p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Experienced in NABH 6th Edition medication-chart audits, NCC MERP error classification, Root-Cause Analysis (RCA), CAPA follow-up, and WHO AWaRe Defined Daily Dose (DDD) antimicrobial tracking. Co-investigator and presenter of prospective pharmacoepidemiology and pharmacoeconomic research at the Asian Conference of Pharmacoepidemiology (ACPE 2024) in Tokyo, Japan.
+                </p>
+
+                <!-- Key Strengths Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-teal-600 font-bold text-xs uppercase tracking-wider mb-1">Case Intake &amp; Triage</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Practical experience documenting 20–30 relevant cases/month in VigiFlow with structured clinical narrative and temporal assessment.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-teal-600 font-bold text-xs uppercase tracking-wider mb-1">Data Cleaning &amp; Metrics</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Skilled in cleaning raw VigiFlow Excel exports, building PivotTables, and automating WHO DDD and NABH error-rate formulas.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-teal-600 font-bold text-xs uppercase tracking-wider mb-1">Scientific Rigor</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Prospective hospital study contributor (218 ADRs; ACPE 2024 Tokyo) with strict commitment to data reconciliation and audit integrity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Grid: Education & Credentials + Clinical Timeline -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Education & Credentials -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm card-clean space-y-5">
+                    <div class="border-b border-slate-100 pb-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Qualifications &amp; Licensure</span>
+                        <h2 class="text-lg font-bold text-navy-900">Education &amp; Certifications</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-graduation-cap text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900 text-sm">Doctor of Pharmacy (Pharm.D)</h3>
+                                <p class="text-xs text-slate-600">JSS College of Pharmacy, JSS AHER, Mysuru, India</p>
+                                <span class="inline-block mt-1 text-[11px] font-medium text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Graduated June 2025</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3.5 pt-3 border-t border-slate-100">
+                            <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-id-card-clip text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900 text-sm">Registered Pharmacist — KSPC</h3>
+                                <p class="text-xs text-slate-600">Kerala State Pharmacy Council (Active Licensure)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3.5 pt-3 border-t border-slate-100">
+                            <div class="w-9 h-9 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-heart-pulse text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900 text-sm">AHA BLS &amp; ACLS Certified</h3>
+                                <p class="text-xs text-slate-600">American Heart Association — Basic Life Support (BLS) &amp; Advanced Cardiovascular Life Support (ACLS)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clinical & Hospital Experience Timeline -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm card-clean space-y-5">
+                    <div class="border-b border-slate-100 pb-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Hospital Practice Background</span>
+                        <h2 class="text-lg font-bold text-navy-900">Clinical Experience Timeline</h2>
+                    </div>
+
+                    <div class="space-y-4 border-l-2 border-teal-500/40 ml-2 pl-4">
+                        <div class="relative">
+                            <span class="w-3 h-3 rounded-full bg-teal-600 absolute -left-[23px] top-1 ring-4 ring-white"></span>
+                            <div class="text-[11px] font-bold text-teal-700 font-mono">AUG 2025 – AUG 2026</div>
+                            <h3 class="font-bold text-navy-900 text-sm">Hospital-Based Clinical &amp; PV Experience</h3>
+                            <p class="text-xs text-slate-600">MOSC Medical College Hospital, Kerala, India</p>
+                            <p class="text-xs text-slate-500 mt-1">ADR surveillance, VigiFlow case intake, Excel reporting, NABH 6th Edition audits, DDD stewardship, and Drug Information services.</p>
+                        </div>
+
+                        <div class="relative pt-2">
+                            <span class="w-3 h-3 rounded-full bg-navy-900 absolute -left-[23px] top-3 ring-4 ring-white"></span>
+                            <div class="text-[11px] font-bold text-slate-500 font-mono">SEP 2023 – JUN 2025</div>
+                            <h3 class="font-bold text-navy-900 text-sm">Clinical Pharmacy Internship</h3>
+                            <p class="text-xs text-slate-600">JSS Hospital, Mysuru, India</p>
+                            <p class="text-xs text-slate-500 mt-1">Multidisciplinary ward rounds, therapeutic monitoring, and 6-month prospective ADR &amp; pharmacoeconomics research.</p>
+                        </div>
+
+                        <div class="relative pt-2">
+                            <span class="w-3 h-3 rounded-full bg-navy-900 absolute -left-[23px] top-3 ring-4 ring-white"></span>
+                            <div class="text-[11px] font-bold text-slate-500 font-mono">JUL 2023 – AUG 2023</div>
+                            <h3 class="font-bold text-navy-900 text-sm">Clinical Oncology Internship</h3>
+                            <p class="text-xs text-slate-600">Bharat Cancer Hospital and Research Center, India</p>
+                            <p class="text-xs text-slate-500 mt-1">Oncology ward ADR observation and chemotherapy medication safety protocols.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 2: HOSPITAL PV & QUALITY
+        ================================================================== -->
+        <section id="tab-pv" class="tab-panel space-y-6 print-break">
+            <!-- Section A: Hospital PV & VigiFlow Workflow -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm card-clean space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">MOSC Medical College Hospital (Aug 2025 – Aug 2026)</span>
+                        <h2 class="text-xl font-bold text-navy-900">Hospital Pharmacovigilance &amp; VigiFlow Workflow</h2>
+                    </div>
+                    <span class="text-xs text-slate-500 mt-1 sm:mt-0">General Medicine • ICU • Nephrology</span>
+                </div>
+
+                <!-- 4-Step Clean Workflow -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-teal-600">STEP 01</span>
+                            <span class="text-[10px] font-semibold bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600">~30–45 / mo (peak)</span>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-sm">Ward ADR Screening</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Identified ~30–45 suspected ADRs during ward rounds in active months (variable volume, not a fixed monthly quota).</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-teal-600">STEP 02</span>
+                            <span class="text-[10px] font-semibold bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600">Clinical Triage</span>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-sm">Preliminary Review</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Assessed temporal relationship, alternative causes (underlying disease &amp; concomitant drugs), and dechallenge response where available.</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-teal-600">STEP 03</span>
+                            <span class="text-[10px] font-semibold bg-teal-50 px-2 py-0.5 rounded border border-teal-200 text-teal-700">~20–30 / mo</span>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-sm">VigiFlow Data Entry</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Personally entered ~20–30 relevant cases into <strong>VigiFlow</strong>. The Pharmacology Dept completed remaining sections and formal assessment.</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-teal-600">STEP 04</span>
+                            <span class="text-[10px] font-semibold bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600">MS Excel</span>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-sm">Export Cleaning &amp; Reports</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Cleaned VigiFlow exports by filtering out other hospitals' records; built PivotTables, group counts, and charts for senior review.</p>
+                    </div>
+                </div>
+
+                <!-- Clinical Pairs & Scope Boundaries -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <div class="font-bold text-navy-900 uppercase tracking-wider text-[11px]">Common Clinical Drug–Reaction Pairs Evaluated</div>
+                        <ul class="space-y-1.5 text-slate-700">
+                            <li>• <strong>Ceftriaxone:</strong> Ocular itching (eye itching) &amp; localized hypersensitivity</li>
+                            <li>• <strong>Piperacillin/Tazobactam:</strong> Antibiotic-induced vomiting, loose stools, and skin redness</li>
+                            <li>• <strong>Ampicillin &amp; Levofloxacin:</strong> Cutaneous rashes and erythematous skin reactions</li>
+                            <li>• <strong>Tramadol:</strong> Central nervous system (CNS) adverse effects</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-navy-900 text-slate-200 p-4 rounded-xl space-y-2">
+                        <div class="font-bold text-teal-400 uppercase tracking-wider text-[11px]">Role Boundary &amp; Drug Information Summary</div>
+                        <ul class="space-y-1.5">
+                            <li>• <strong>System Scope:</strong> Used <strong>VigiFlow</strong> for initial case entry; did not perform independent end-to-end ICSR processing or independent MedDRA coding (SOC was pre-populated in exports).</li>
+                            <li>• <strong>Drug Information:</strong> Independently researched and answered <strong>~7–8+ drug information queries/week</strong> using <strong>UpToDate</strong> and clinical references, communicating answers directly to HCPs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section B: Medication Safety, NABH Audits & Interactive Calculators -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm card-clean space-y-6">
+                <div class="border-b border-slate-100 pb-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Quality Assurance &amp; Antimicrobial Stewardship</span>
+                    <h2 class="text-xl font-bold text-navy-900">NABH 6th Edition Audits, NCC MERP &amp; DDD Metrics</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-bold text-navy-900 text-sm">Medication Safety Audits, RCA &amp; CAPA</h3>
+                        <ul class="space-y-1.5 text-slate-600 leading-relaxed">
+                            <li>• Conducted medication-chart audits aligned with <strong>NABH 6th Edition</strong> standards, excluding non-applicable standards per medicine/patient.</li>
+                            <li>• Classified errors per <strong>NCC MERP</strong> guidance; built <strong>Microsoft Forms</strong> to streamline audit data capture.</li>
+                            <li>• Participated in <strong>Fishbone RCA</strong> and supported <strong>CAPA</strong> follow-up, staff awareness, and procedure revisions (hospital-wide error rate dropped from 1.2% to 0.8% as a team-level outcome).</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-bold text-navy-900 text-sm">Antimicrobial Stewardship &amp; DDD Automation</h3>
+                        <ul class="space-y-1.5 text-slate-600 leading-relaxed">
+                            <li>• Collected antibiotic-consumption data from the hospital HIS and monitored <strong>WHO AWaRe Watch and restricted antibiotics</strong>.</li>
+                            <li>• Applied WHO-defined DDD values and built Excel formulas to automate calculations that previously required manual work.</li>
+                            <li>• Standardized reporting metric: <strong>DDD per 1,000 inpatient-days</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive Formula Verification Calculators -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+                    <!-- Calculator 1: Medication Error Rate -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-300 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-navy-900 text-sm">Medication-Error Rate (%) Calculator</h3>
+                            <span class="text-[10px] font-bold bg-teal-600 text-white px-2 py-0.5 rounded">NABH / NCC MERP</span>
+                        </div>
+                        <div class="bg-navy-900 text-slate-200 p-2 rounded-lg font-mono text-[11px] text-center">
+                            (Total medication errors / Total applicable opportunities for error) × 100
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label for="in-err" class="block font-semibold text-slate-700 mb-1">Total Medication Errors</label>
+                                <input type="number" id="in-err" value="10" min="0" oninput="calcErr()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono">
+                            </div>
+                            <div>
+                                <label for="in-opp" class="block font-semibold text-slate-700 mb-1">Applicable Standard Checks</label>
+                                <input type="number" id="in-opp" value="1250" min="1" oninput="calcErr()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono">
+                            </div>
+                        </div>
+                        <div class="bg-white border border-teal-500/40 rounded-lg p-3 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-700">Medication-Error Rate (%):</span>
+                            <span id="res-err" class="text-lg font-extrabold text-teal-600 font-mono">0.80%</span>
+                        </div>
+                    </div>
+
+                    <!-- Calculator 2: Exact DDD Formula -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-300 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-navy-900 text-sm">WHO DDD Consumption Calculator</h3>
+                            <span class="text-[10px] font-bold bg-navy-900 text-teal-400 px-2 py-0.5 rounded">WHO AWaRe</span>
+                        </div>
+                        <div class="bg-navy-900 text-slate-200 p-2 rounded-lg font-mono text-[11px] text-center">
+                            DDD per 1,000 inpatient-days = (Total DDD consumed / Total inpatient days) × 1,000
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label for="in-ddd" class="block font-semibold text-slate-700 mb-1">Total DDD Consumed</label>
+                                <input type="number" id="in-ddd" value="50" min="0" step="0.1" oninput="calcDDD()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono">
+                            </div>
+                            <div>
+                                <label for="in-days" class="block font-semibold text-slate-700 mb-1">Total Inpatient Days</label>
+                                <input type="number" id="in-days" value="1000" min="1" oninput="calcDDD()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono">
+                            </div>
+                        </div>
+                        <div class="text-[11px] text-slate-500">
+                            <em>Example:</em> 150 g Meropenem ÷ 3.0 g WHO DDD = <strong>50 DDD consumed</strong> across 1,000 inpatient-days.
+                        </div>
+                        <div class="bg-navy-900 text-white rounded-lg p-3 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-300">Calculated Metric:</span>
+                            <span id="res-ddd" class="text-sm sm:text-base font-extrabold text-teal-400 font-mono">50.0 DDD per 1,000 inpatient-days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 3: RESEARCH & ACPE 2024
+        ================================================================== -->
+        <section id="tab-research" class="tab-panel space-y-6 print-break">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm card-clean space-y-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Prospective Pharm.D Research • JSS Hospital, Mysuru</span>
+                        <h2 class="text-xl font-bold text-navy-900">Evaluation of Consequences &amp; Pharmacoeconomic Implications of ADRs</h2>
+                    </div>
+                    <span class="text-xs font-semibold text-navy-900 bg-teal-50 px-3 py-1 rounded-full border border-teal-200 mt-2 md:mt-0">
+                        ACPE 2024 Poster P269 • Tokyo, Japan
+                    </span>
+                </div>
+
+                <!-- Study Overview Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="bg-navy-900 text-white p-3.5 rounded-xl">
+                        <div class="text-2xl font-extrabold text-teal-400 font-mono">218</div>
+                        <div class="text-[11px] text-slate-300">Total ADRs Evaluated</div>
+                    </div>
+                    <div class="bg-navy-900 text-white p-3.5 rounded-xl">
+                        <div class="text-2xl font-extrabold text-white font-mono">144</div>
+                        <div class="text-[11px] text-slate-300">Inpatients (6 Months)</div>
+                    </div>
+                    <div class="bg-navy-900 text-white p-3.5 rounded-xl">
+                        <div class="text-2xl font-extrabold text-teal-400 font-mono">+0.112</div>
+                        <div class="text-[11px] text-slate-300">Risk / Added Drug (p&lt;0.001)</div>
+                    </div>
+                    <div class="bg-navy-900 text-white p-3.5 rounded-xl">
+                        <div class="text-2xl font-extrabold text-white font-mono">4 Wards</div>
+                        <div class="text-[11px] text-slate-300">GS, Onco, GM &amp; ICU</div>
+                    </div>
+                </div>
+
+                <!-- Conference Presentation Photo Frames -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                        <div class="aspect-[4/3] w-full rounded-lg overflow-hidden bg-navy-900 flex items-center justify-center">
+                            <img 
+                                src="photo_2026-11-05_10-29-05.jpg" 
+                                alt="ACPE 2024 Poster P269 Presentation in Tokyo" 
+                                class="w-full h-full object-cover object-top"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden text-center p-4 text-slate-300 text-xs">
+                                <i class="fa-solid fa-image text-2xl text-teal-400 mb-2 block"></i>
+                                <strong>ACPE 2024 Poster P269 Presentation (Tokyo)</strong><br>
+                                <span class="text-[10px] text-slate-400">Place <code>photo_2026-11-05_10-29-05.jpg</code> in folder</span>
+                            </div>
+                        </div>
+                        <div class="text-xs font-medium text-navy-900">Poster P269 Presentation — ACPE 2024, Tokyo, Japan (Oct 13, 2024)</div>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                        <div class="aspect-[4/3] w-full rounded-lg overflow-hidden bg-navy-900 flex items-center justify-center">
+                            <img 
+                                src="photo_2026-11-05_10-27-37.jpg" 
+                                alt="Scientific Discussion at ACPE 2024 Tokyo" 
+                                class="w-full h-full object-cover object-top"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden text-center p-4 text-slate-300 text-xs">
+                                <i class="fa-solid fa-users text-2xl text-teal-400 mb-2 block"></i>
+                                <strong>International Scientific Discussion (Tokyo)</strong><br>
+                                <span class="text-[10px] text-slate-400">Place <code>photo_2026-11-05_10-27-37.jpg</code> in folder</span>
+                            </div>
+                        </div>
+                        <div class="text-xs font-medium text-navy-900">Scientific Exchange with International Delegates — Tokyo, Japan</div>
+                    </div>
+                </div>
+
+                <!-- 4 Research Objectives Summary -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <div class="font-bold text-navy-900">Objective 1 &amp; 2: Nature, Pattern, Rate &amp; Clinical Outcomes</div>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Ward Breakdown:</strong> General Surgery (63 ADRs / 41 pts), Medical Oncology (54 ADRs / 36 pts), General Medicine (51 ADRs / 37 pts), ICU (50 ADRs / 30 pts). Top drug classes: Antimicrobials (24), Antineoplastics (19), Antihypertensives (8).<br>
+                            <strong>Outcomes:</strong> 53.7% recovered (46.3% &lt; 5 days; 7.3% ≥ 5 days); 46.3% recovering.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <div class="font-bold text-navy-900">Objective 3 &amp; 4: Pharmacoeconomics &amp; Predictors</div>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Direct Cost Burden:</strong> Medication-only (66 ADRs, 30.2%, avg ₹3,016.40 / $36.18); Diagnostic tests + meds (89 ADRs, 40.8%, avg ₹2,881.60 / $34.56); Diagnostic tests only (avg ₹2,248.20 / $26.96); Extended stay / self-limiting (27 ADRs, 12.4%, avg ₹385.20 / $4.62).<br>
+                            <strong>Causality:</strong> WHO-UMC (141 Possible, 77 Probable) vs. Naranjo (96 Possible, 122 Probable).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Individual Contribution & Data Integrity Note -->
+                <div class="text-xs text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <strong>My Individual Contribution (4-Member Team):</strong> Inpatient data collection, Excel data entry, Naranjo &amp; WHO-UMC causality assessments, ADR-related cost evaluation (medications, diagnostics, prolonged stay), partial statistical analysis, poster design, and presentation at ACPE 2024.
+                </div>
+
+                <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 flex items-start space-x-3 text-xs text-amber-950">
+                    <i class="fa-solid fa-shield-halved text-amber-600 text-base mt-0.5"></i>
+                    <div>
+                        <span class="font-bold text-amber-900">DATA INTEGRITY NOTICE:</span>
+                        <span class="ml-1">Detailed severity-category counts from the draft poster do not reconcile with the reported total of 218 ADRs and are intentionally excluded from this portfolio until verified against the original dataset.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 4: WORK SAMPLES & HAMSA PROTOTYPE
+        ================================================================== -->
+        <section id="tab-samples" class="tab-panel space-y-6 print-break">
+            <!-- Work Samples A & B -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm card-clean space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Simulated &amp; Synthetic Exercises</span>
+                        <h2 class="text-xl font-bold text-navy-900">Demonstration Work Samples</h2>
+                    </div>
+                    <span class="text-[11px] font-bold text-amber-900 bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
+                        Fictional &amp; Synthetic Examples — Not Real Hospital Data
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
+                    <!-- Work Sample A -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-navy-900 text-sm">Work Sample A: Simulated Case Review</span>
+                            <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Fictional Case</span>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Case Summary:</strong> 58-year-old male on <strong>Amlodipine 5 mg OD</strong> (2 years) started oral <strong>Itraconazole 200 mg OD</strong> for dermatophytosis; developed Grade 2 bilateral lower-limb pitting edema and dizziness on Day 6 (BP 108/68 mmHg, HR 82 bpm).
+                        </p>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1.5 text-slate-700">
+                            <div><strong>Preliminary Review:</strong> Plausible temporal onset consistent with CYP3A4 inhibition increasing Amlodipine exposure. <em>No definitive causality conclusion claimed due to incomplete data.</em></div>
+                            <div><strong>Seriousness:</strong> Assessed as <strong>Non-Serious</strong> (does not meet ICH E2A seriousness criteria).</div>
+                            <div><strong>Missing Info &amp; Follow-Up Questions:</strong> (1) Was Itraconazole stopped or Amlodipine dose reduced? (2) Did edema resolve post-dechallenge? (3) Were RFTs, LFTs, and cardiac markers checked?</div>
+                        </div>
+                    </div>
+
+                    <!-- Work Sample B -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-navy-900 text-sm">Work Sample B: Synthetic Safety Analytics</span>
+                            <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Invented Dataset</span>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2 text-slate-700">
+                            <div>
+                                <div class="font-bold text-navy-900">1. Synthetic Medication-Error Rate (%)</div>
+                                <p class="mt-0.5">1,450 checks evaluated − 200 non-applicable checks = <strong>1,250 applicable checks</strong>. With 10 errors identified (4 dosing, 3 omission, 3 wrong-time):</p>
+                                <div class="font-mono font-bold text-teal-700 mt-1">(10 / 1,250) × 100 = 0.80%</div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100">
+                                <div class="font-bold text-navy-900">2. Fictional Antimicrobial DDD Metric (Meropenem)</div>
+                                <p class="mt-0.5">150 g consumed ÷ 3.0 g WHO DDD = 50.0 DDDs across 1,000 inpatient-days:</p>
+                                <div class="font-mono font-bold text-teal-700 mt-1">(50.0 / 1,000) × 1,000 = 50.0 DDD per 1,000 inpatient-days</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HAMSA — Hospital AMS Advisor Prototype Spotlight -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm card-clean space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Digital Health &amp; Antimicrobial Stewardship Innovation</span>
+                        <h2 class="text-xl font-bold text-navy-900">HAMSA — Hospital AMS Advisor (Concept Prototype)</h2>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-300">
+                        Early-Stage Prototype • Synthetic Data
+                    </span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Designed an interactive clinical decision-support web prototype aimed at curbing Antimicrobial Resistance (AMR). <strong>HAMSA (Hospital AMS Advisor)</strong> integrates patient parameters (age, weight, serum creatinine with automated Cockcroft-Gault CrCl estimation, and beta-lactam/sulfonamide allergy flags) with hospital antibiogram susceptibility data (%S) and WHO AWaRe tiers to highlight safe, cost-effective empiric options.
+                </p>
+
+                <!-- Prototype Screenshots Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-navy-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                        <div class="aspect-[16/9] w-full rounded-lg overflow-hidden bg-navy-900 flex items-center justify-center">
+                            <img 
+                                src="Screenshot (86).png" 
+                                alt="HAMSA Patient Parameters and CrCl Input Screen" 
+                                class="w-full h-full object-cover object-top"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden text-center p-4 text-slate-300 text-xs">
+                                <i class="fa-solid fa-laptop-medical text-2xl text-teal-400 mb-1 block"></i>
+                                <strong>HAMSA Patient &amp; Antibiogram Input UI</strong><br>
+                                <span class="text-[10px] text-slate-400">Place <code>Screenshot (86).png</code> in folder</span>
+                            </div>
+                        </div>
+                        <div class="text-[11px] text-slate-300">Patient Demographics, Allergy Flags &amp; Cockcroft-Gault CrCl Filter</div>
+                    </div>
+
+                    <div class="bg-navy-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                        <div class="aspect-[16/9] w-full rounded-lg overflow-hidden bg-navy-900 flex items-center justify-center">
+                            <img 
+                                src="Screenshot (87).png" 
+                                alt="HAMSA WHO AWaRe and Susceptibility Comparison Table" 
+                                class="w-full h-full object-cover object-top"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden text-center p-4 text-slate-300 text-xs">
+                                <i class="fa-solid fa-table-list text-2xl text-teal-400 mb-1 block"></i>
+                                <strong>HAMSA Antibiogram &amp; WHO AWaRe Comparison</strong><br>
+                                <span class="text-[10px] text-slate-400">Place <code>Screenshot (87).png</code> in folder</span>
+                            </div>
+                        </div>
+                        <div class="text-[11px] text-slate-300">WHO AWaRe Stratification, Susceptibility (%S) &amp; Course Cost Ranking</div>
+                    </div>
+                </div>
+
+                <div class="text-[11px] text-slate-500 italic">
+                    *Note: HAMSA is an educational/concept prototype built with synthetic susceptibility and cost placeholders; it is not intended for clinical decision-making without pharmacist/AMS review.
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 5: SKILLS MATRIX
+        ================================================================== -->
+        <section id="tab-skills" class="tab-panel space-y-6 print-break">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm card-clean space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-100 pb-3 gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Accurate Capability Separation</span>
+                        <h2 class="text-xl font-bold text-navy-900">Skills &amp; Professional Development Matrix</h2>
+                    </div>
+
+                    <div class="flex gap-2 no-print">
+                        <button onclick="filterSkills('all')" id="sk-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white cursor-pointer">All</button>
+                        <button onclick="filterSkills('applied')" id="sk-applied" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Hands-On Used</button>
+                        <button onclick="filterSkills('conceptual')" id="sk-conceptual" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Conceptual Exposure</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                    <!-- Hands-On Operational Skills -->
+                    <div id="box-applied" class="bg-slate-50 rounded-xl p-6 border-2 border-teal-500/40 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                            <h3 class="font-bold text-navy-900 text-sm">Hands-On Operational Experience</h3>
+                            <span class="text-[10px] font-bold bg-teal-600 text-white px-2 py-0.5 rounded">Directly Applied</span>
+                        </div>
+                        <ul class="space-y-2.5 text-slate-700 leading-relaxed">
+                            <li>• <strong>VigiFlow Documentation:</strong> Entering relevant ADR cases (~20–30/month) and downloading system exports.</li>
+                            <li>• <strong>Preliminary ADR Clinical Review:</strong> Temporal relationship, concomitant medication/disease screening, and dechallenge tracking.</li>
+                            <li>• <strong>Microsoft Excel:</strong> Filtering/cleaning export datasets, PivotTables, group counts, charts, and automated WHO DDD formulas.</li>
+                            <li>• <strong>Medication Safety &amp; Quality:</strong> NABH 6th Edition medication-chart audits, NCC MERP error classification, Fishbone RCA, CAPA support, and Microsoft Forms.</li>
+                            <li>• <strong>Causality Assessment Scales:</strong> Naranjo Algorithm &amp; WHO-UMC Probability Scale (applied in 218-case research study).</li>
+                            <li>• <strong>Drug Information:</strong> Resolving 7–8+ clinical queries/week via UpToDate and clinical references.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Conceptual & Regulatory Exposure -->
+                    <div id="box-conceptual" class="bg-slate-50 rounded-xl p-6 border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                            <h3 class="font-bold text-navy-900 text-sm">Conceptual &amp; Industry Exposure</h3>
+                            <span class="text-[10px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded">Foundational Knowledge</span>
+                        </div>
+                        <ul class="space-y-2.5 text-slate-700 leading-relaxed">
+                            <li>• <strong>MedDRA Hierarchy &amp; Coding:</strong> Understand SOC/PT structure from pre-populated VigiFlow exports; <em>no independent MedDRA coding experience</em>.</li>
+                            <li>• <strong>End-to-End ICSR &amp; E2B(R3):</strong> Conceptual understanding of full case processing and regulatory submission workflows.</li>
+                            <li>• <strong>Signal Detection &amp; Aggregate Reports:</strong> Academic familiarity with signal management and PSUR/PBRER concepts; <em>no industry execution experience</em>.</li>
+                            <li>• <strong>Safety Database Concepts:</strong> Foundational awareness of enterprise PV databases (Argus Safety / ARISg) and GVP guidelines.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CLEAN FOOTER -->
+    <footer class="bg-navy-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-8 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div><strong class="text-white">Dr. Aman Haris, Pharm.D</strong> • Pharmacovigilance &amp; Drug Safety Portfolio</div>
+            <div class="flex items-center space-x-4">
+                <a href="mailto:amanharis001@gmail.com" class="hover:text-teal-400">amanharis001@gmail.com</a>
+                <span>•</span>
+                <a href="https://linkedin.com/in/amanharis" target="_blank" class="hover:text-teal-400">linkedin.com/in/amanharis</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR TABS, CALCULATORS & FILTERS -->
+    <script>
+        let allExpanded = false;
+
+        function switchTab(tabId) {
+            allExpanded = false;
+            const expandBtn = document.getElementById('btn-expand-all');
+            if (expandBtn) expandBtn.innerHTML = '<i class="fa-solid fa-layer-group"></i><span>View Full Document</span>';
+
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-navy-800 whitespace-nowrap transition cursor-pointer';
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-600 text-white whitespace-nowrap transition cursor-pointer';
+            }
+        }
+
+        function expandAllTabs() {
+            const expandBtn = document.getElementById('btn-expand-all');
+            if (!allExpanded) {
+                document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('active'));
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-navy-800 whitespace-nowrap transition cursor-pointer';
+                });
+                expandBtn.innerHTML = '<i class="fa-solid fa-compress"></i><span>Tabbed View</span>';
+                allExpanded = true;
+            } else {
+                switchTab('tab-profile');
+            }
+        }
+
+        function calcErr() {
+            const err = parseFloat(document.getElementById('in-err').value) || 0;
+            const opp = parseFloat(document.getElementById('in-opp').value) || 0;
+            const res = document.getElementById('res-err');
+            if (opp <= 0) {
+                res.textContent = '0.00%';
+                return;
+            }
+            res.textContent = ((err / opp) * 100).toFixed(2) + '%';
+        }
+
+        function calcDDD() {
+            const ddd = parseFloat(document.getElementById('in-ddd').value) || 0;
+            const days = parseFloat(document.getElementById('in-days').value) || 0;
+            const res = document.getElementById('res-ddd');
+            if (days <= 0) {
+                res.textContent = '0.0 DDD per 1,000 inpatient-days';
+                return;
+            }
+            res.textContent = ((ddd / days) * 1000).toFixed(1) + ' DDD per 1,000 inpatient-days';
+        }
+
+        function filterSkills(type) {
+            const applied = document.getElementById('box-applied');
+            const conceptual = document.getElementById('box-conceptual');
+            ['sk-all', 'sk-applied', 'sk-conceptual'].forEach(id => {
+                document.getElementById(id).className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+            });
+
+            if (type === 'all') {
+                applied.classList.remove('hidden');
+                conceptual.classList.remove('hidden');
+                document.getElementById('sk-all').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white cursor-pointer';
+            } else if (type === 'applied') {
+                applied.classList.remove('hidden');
+                conceptual.classList.add('hidden');
+                document.getElementById('sk-applied').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white cursor-pointer';
+            } else {
+                applied.classList.add('hidden');
+                conceptual.classList.remove('hidden');
+                document.getElementById('sk-conceptual').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white cursor-pointer';
+            }
+        }
+    </script>
+</body>
+</html>
